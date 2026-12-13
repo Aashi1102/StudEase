@@ -1,0 +1,24 @@
+# Build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# Local database used by the embedded PostgreSQL development mode
+backend/.pgdata/
+backend/target/test-pgdata/
+
+# Environment and secrets
+.env
+.env.local
+*.env
+!.env.example
+backend/.env
+frontend/.env
+
+# Tooling
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+npm-debug.log*

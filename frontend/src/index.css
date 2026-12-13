@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    background-image:
+      radial-gradient(60rem 32rem at 12% -10%, #F9E4CD 0%, rgba(249, 228, 205, 0) 60%),
+      radial-gradient(48rem 30rem at 92% 0%, #F6DCC8 0%, rgba(246, 220, 200, 0) 55%);
+    background-repeat: no-repeat;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid #a64b2a;
+    outline-offset: 2px;
+    border-radius: 9999px;
+  }
+
+  ::selection {
+    background: #f6d8bd;
+    color: #2b1a12;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* Low-stimulation mode: fewer surfaces, no motion, stronger borders. */
+html[data-calm='true'] * {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+
+html[data-calm='true'] body {
+  background: #f7efe4;
+  background-image: none;
+}
+
+html[data-calm='true'] .decorative {
+  display: none !important;
+}
+
+html[data-calm='true'] .calm-flatten {
+  background-image: none !important;
+}
+
+.prose-copy p {
+  @apply text-ink-600;
+}

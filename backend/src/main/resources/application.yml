@@ -1,0 +1,66 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-http-form-post-size: 32KB
+    max-swallow-size: 64KB
+
+spring:
+  application:
+    name: studease-api
+  datasource:
+    url: ${DB_URL:}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      fail-on-unknown-properties: false
+
+studease:
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.8-flash}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+    timeout-ms: ${GEMINI_TIMEOUT_MS:6000}
+    enabled: ${GEMINI_ENABLED:true}
+  demo:
+    control-key: ${DEMO_CONTROL_KEY:}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    triage-per-minute: 20
+    request-create-per-minute: 10
+    request-track-per-minute: 10
+  retention:
+    days: 180
+  urgent:
+    emergency-number: ${EMERGENCY_NUMBER:112}
+    crisis-helpline-name: ${CRISIS_HELPLINE_NAME:Tele-MANAS (national mental health helpline)}
+    crisis-helpline-number: ${CRISIS_HELPLINE_NUMBER:14416}
+
+logging:
+  level:
+    root: INFO
+    com.studease: INFO
+    org.hibernate.SQL: WARN
